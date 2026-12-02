@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="52" height="48" viewBox="0 0 52 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Playback toggle">
+<circle id="Playback disc" cx="26" cy="24" r="24" fill="#F9CF47"/>
+<rect id="Pause left" x="18" y="15" width="4" height="18" rx="1" fill="#23291F"/>
+<rect id="Pause right" x="27" y="15" width="4" height="18" rx="1" fill="#23291F"/>
+</g>
+</svg>

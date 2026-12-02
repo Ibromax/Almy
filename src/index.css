@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+
+/* Faces resolved for this Make file — each family name is the exact Figma composite. */
+@font-face { font-family: "Inter:Regular"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins:Bold"; src: url("https://static.figma.com/font/Poppins-Bold_6") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins:Medium"; src: url("https://static.figma.com/font/Poppins-Medium_6") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins:Regular"; src: url("https://static.figma.com/font/Poppins-Regular_6") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins:SemiBold"; src: url("https://static.figma.com/font/Poppins-SemiBold_6") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Shrikhand:Regular"; src: url("https://static.figma.com/font/Shrikhand-Regular_1") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Noto Sans Math:Regular"; src: url("https://static.figma.com/font/NotoSansMath-Regular_1") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans Symbols2:Regular"; src: url("https://static.figma.com/font/NotoSansSymbols2-Regular_5") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans Symbols:Medium"; src: url("https://static.figma.com/font/NotoSansSymbols-VF_2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans:Medium"; src: url("https://static.figma.com/font/NotoSans-VF_3") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
+/* Almy design tokens, taken from the Figma file */
+@theme {
+  --color-cream: #fff9ed;
+  --color-ink: #23291f;
+  --color-ink-deep: #151a12;
+  --color-muted: #626458;
+  --color-coral: #ef5a32;
+  --color-sun: #f9cf47;
+  --color-line: #dbdccf;
+  --color-sage: #c7cfbd;
+  --color-mist: #d0d3c7;
+  --color-moss: #64705a;
+  --color-olive: #59614d;
+  --color-lichen: #b8c1ab;
+  --color-groove: #4d5340;
+  --color-pistachio: #e8ebcd;
+  --color-blush: #f2d5c7;
+
+  --ease-almy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility font-p400 { font-family: "Poppins:Regular", ui-sans-serif, system-ui, sans-serif; font-weight: 400; }
+@utility font-p500 { font-family: "Poppins:Medium", ui-sans-serif, system-ui, sans-serif; font-weight: 500; }
+@utility font-p600 { font-family: "Poppins:SemiBold", ui-sans-serif, system-ui, sans-serif; font-weight: 600; }
+@utility font-p700 { font-family: "Poppins:Bold", ui-sans-serif, system-ui, sans-serif; font-weight: 700; }
+@utility font-script { font-family: "Shrikhand:Regular", Georgia, serif; font-weight: 400; font-style: italic; }
+@utility font-inter { font-family: "Inter:Regular", ui-sans-serif, system-ui, sans-serif; font-weight: 400; }
+@utility font-p500-symbols {
+  font-family: "Poppins:Medium", "Noto Sans:Medium", "Noto Sans Symbols:Medium", "Noto Sans Symbols2:Regular", "Noto Sans Math:Regular", sans-serif;
+  font-weight: 500;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: "Poppins:Regular", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+  }
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+}
+
+/* Range inputs layered transparently over the designed progress/volume tracks */
+.almy-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  margin: 0;
+  cursor: pointer;
+}
+.almy-range::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.almy-range::-moz-range-track { height: 100%; background: transparent; }
+.almy-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: calc((var(--track-h, 20px) - 14px) / 2);
+  border-radius: 999px;
+  background: var(--color-sun);
+  border: 0;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.almy-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-sun);
+  border: 0;
+  opacity: 0;
+}
+.almy-range-group:hover .almy-range::-webkit-slider-thumb,
+.almy-range:focus-visible::-webkit-slider-thumb { opacity: 1; }
+.almy-range-group:hover .almy-range::-moz-range-thumb,
+.almy-range:focus-visible::-moz-range-thumb { opacity: 1; }
+.almy-range:focus-visible { outline: 2px solid var(--color-sun); outline-offset: 4px; }
+
+@keyframes almy-eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes almy-beat {
+  0%, 40%, 100% { transform: scale(1); }
+  12% { transform: scale(1.09); }
+  24% { transform: scale(0.98); }
+  32% { transform: scale(1.05); }
+}
+@keyframes almy-spin { to { transform: rotate(360deg); } }
+@keyframes almy-bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-6px) rotate(3deg); }
+}
+
+.almy-eq-bar { transform-origin: 50% 50%; animation: almy-eq 0.9s ease-in-out infinite; animation-play-state: paused; }
+[data-playing='true'] .almy-eq-bar { animation-play-state: running; }
+.almy-beat { animation: almy-beat 1.6s ease-in-out infinite; transform-origin: 50% 60%; }
+[data-playing='true'] .almy-beat { animation-duration: 0.85s; }
+.almy-spin { animation: almy-spin 9s linear infinite; animation-play-state: paused; }
+[data-playing='true'] .almy-spin { animation-play-state: running; }
+.almy-bob { animation: almy-bob 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .almy-eq-bar, .almy-beat, .almy-spin, .almy-bob { animation: none !important; }
+}
+
+/* Orbit hover: the hovered card leads, its neighbours step back slightly */
+.orbit-stage:has(.orbit-card:hover) .orbit-card:not(:hover) .orbit-card-inner {
+  filter: brightness(0.78) saturate(0.9);
+}

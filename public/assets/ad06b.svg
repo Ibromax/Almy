@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="52" height="48" viewBox="0 0 52 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Playback toggle">
+<circle id="Playback disc" cx="26" cy="24" r="24" fill="#F9CF47"/>
+<path id="Play symbol" d="M22 17V31L33 24L22 17Z" fill="#23291F" stroke="black"/>
+</g>
+</svg>

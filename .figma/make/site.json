@@ -1,0 +1,11 @@
+{
+  "description": "Discover music through immersive orbital browsing and editorial artist stories, then listen with a persistent player that follows you across the experience.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "Almy \u2014 Listen to yourself"
+}
