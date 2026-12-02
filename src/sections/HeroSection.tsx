@@ -64,7 +64,7 @@ export default function HeroSection() {
 
   return (
     <section id="top" className="mx-auto w-full max-w-[1440px] px-[clamp(20px,4.45vw,64px)] pb-[72px]">
-      <div className="grid gap-x-[24px] gap-y-[56px] pt-[49px] lg:grid-cols-[minmax(0,1fr)_minmax(0,612px)] max-sm:pt-[36px]">
+      <div className="grid grid-cols-1 gap-x-[24px] gap-y-[56px] pt-[49px] lg:grid-cols-[minmax(0,1fr)_minmax(0,612px)] max-sm:pt-[36px]">
         <div className="lg:pt-[5px]">
           <motion.p {...fade(0.1)} className="font-p600 text-[13px] leading-[16.9px] tracking-[2.3px] text-muted max-sm:text-[11px]">
             YOUR WORLD. YOUR SOUND.
